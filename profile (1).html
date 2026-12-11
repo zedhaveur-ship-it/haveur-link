@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile | HAVEUR Link</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <div class="profile solo" id="profile" data-theme="obsidian">
+    <div class="inner">
+      <div class="avatar" id="pAvatar"></div>
+      <h1 id="pName"></h1>
+      <p class="handle" id="pUser"></p>
+      <p class="bio" id="pBio"></p>
+      <ul id="pLinks" class="plinks"></ul>
+      <p id="pEmpty" class="pempty" hidden>This page has no links yet.</p>
+      <p class="made"><a href="index.html#builder">Made with HAVEUR Link</a></p>
+    </div>
+  </div>
+  <div class="missing" id="missing" hidden>
+    <h1>This page link is missing or damaged</h1>
+    <p class="muted">Ask the owner to copy the link again from HAVEUR Link, or make your own page.</p>
+    <p><a class="btn primary" href="index.html#builder">Build a page</a></p>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="profile.js"></script>
+</body>
+</html>

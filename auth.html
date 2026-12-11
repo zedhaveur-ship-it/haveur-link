@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in | HAVEUR Link</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap" style="max-width:460px;border:0">
+  <p><a href="index.html#builder">Back to the builder</a></p>
+  <h1>Log in or sign up</h1>
+  <p class="muted">An account lets you publish your page at a short address you can share.</p>
+  <form class="panel" id="in" novalidate>
+    <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="email" inputmode="email"></div>
+    <div class="field"><label for="pw">Password (at least 6 characters)</label><input id="pw" type="password" autocomplete="current-password"></div>
+    <div class="actions">
+      <button class="btn primary" id="login" type="submit">Log in</button>
+      <button class="btn ghost" id="signup" type="button">Sign up</button>
+    </div>
+  </form>
+  <div class="panel" id="out" hidden>
+    <p>You are logged in as <strong id="who"></strong>.</p>
+    <div class="actions">
+      <a class="btn primary" href="index.html#builder">Go to the builder</a>
+      <button class="btn ghost" id="logout" type="button">Log out</button>
+    </div>
+  </div>
+  <p id="msg" class="hint" role="status" aria-live="polite"></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>
