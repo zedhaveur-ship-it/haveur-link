@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New post | HAVEUR Link</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="index.html" aria-label="HAVEUR Link, home">HAVEUR<span>Link</span></a>
+  <a class="btn ghost" href="explore.html">Cancel</a>
+</header>
+<main class="authwrap">
+  <div class="authcard">
+    <h1>New post</h1>
+    <p class="muted">Share an update or a clip. Posts appear on your page and on Home.</p>
+    <form id="form" novalidate>
+      <div class="field"><label for="cap">What's new?</label><textarea id="cap" rows="4" maxlength="300"></textarea><p class="hint" id="count">0 of 300</p></div>
+      <div class="field"><label for="url">Clip link (optional)</label><input id="url" type="url" inputmode="url" placeholder="https://www.tiktok.com/..."><p class="hint">TikTok, YouTube or any web link. It opens at the original site.</p></div>
+      <button class="btn primary block" type="submit">Post</button>
+    </form>
+    <p id="msg" class="hint" role="status" aria-live="polite"></p>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="post.js"></script>
+<script src="nav.js"></script>
+</body>
+</html>

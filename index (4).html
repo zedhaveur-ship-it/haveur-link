@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAVEUR Link: one page for everything you share</title>
+<meta name="description" content="Build a clean personal page with your bio, social links and contact details. Free, private, and runs in your browser.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#builder">Skip to the builder</a>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="HAVEUR Link, home">HAVEUR<span>Link</span></a>
+  <button class="btn ghost menu" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Main">
+    <a href="#features">Features</a>
+    <a href="#builder">Builder</a>
+    <a href="explore.html">Explore</a>
+    <a href="#about">About</a>
+    <a href="auth.html">Log in</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <h1>One page for everything you share.</h1>
+    <p class="lead">Put your bio, social links and contact details on a single, quiet page that looks as good as your work. No account, no cost, nothing to install.</p>
+    <div class="actions">
+      <a class="btn primary" href="#builder">Build your page</a>
+      <a class="btn ghost" href="#features">See what it does</a>
+    </div>
+  </section>
+
+  <section id="features" class="wrap">
+    <h2>Made for people who share a lot</h2>
+    <div class="cols">
+      <article><h3>Creators</h3><p>Send followers to your latest work, your shop and your inbox from one address.</p></article>
+      <article><h3>Gamers</h3><p>Gather your streams, clips and community servers where teammates can find them.</p></article>
+      <article><h3>Small businesses</h3><p>Share hours, booking links and contact details without building a full website.</p></article>
+    </div>
+  </section>
+
+  <section id="builder" class="wrap">
+    <h2>Build your page</h2>
+    <p class="muted">Edit on the left, watch the preview update. Your work stays in this browser until you choose to share it.</p>
+    <div class="builder">
+      <form class="panel" id="editor" novalidate>
+        <div class="row2">
+          <div class="field">
+            <label for="f-sample">Start from a sample</label>
+            <select id="f-sample">
+              <option value="">Choose a sample</option>
+              <option value="creator">Creator</option>
+              <option value="gamer">Gamer</option>
+              <option value="business">Business</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-theme">Theme</label>
+            <select id="f-theme">
+              <option value="obsidian">Obsidian</option>
+              <option value="graphite">Graphite</option>
+              <option value="silver">Silver</option>
+              <option value="ivory">Ivory</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-name">Display name</label>
+          <input id="f-name" maxlength="40" autocomplete="off" aria-describedby="e-name">
+          <p class="err" id="e-name" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="f-user">Username</label>
+          <input id="f-user" maxlength="24" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="e-user">
+          <p class="err" id="e-user" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="f-bio">Biography</label>
+          <textarea id="f-bio" rows="3" maxlength="180"></textarea>
+          <p class="hint" id="bioCount"></p>
+        </div>
+        <div class="field">
+          <label for="f-img">Profile picture URL (optional)</label>
+          <input id="f-img" type="url" inputmode="url" placeholder="https://..." aria-describedby="e-img">
+          <p class="err" id="e-img" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="f-banner">Banner image URL (optional)</label>
+          <input id="f-banner" type="url" inputmode="url" placeholder="https://..." aria-describedby="e-banner">
+          <p class="err" id="e-banner" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="f-email">Contact email (optional)</label>
+          <input id="f-email" type="email" inputmode="email" placeholder="you@example.com" aria-describedby="e-email">
+          <p class="err" id="e-email" role="alert"></p>
+        </div>
+
+        <fieldset class="field">
+          <legend>Links</legend>
+          <ul id="linkList" class="linklist"></ul>
+          <button type="button" class="btn ghost" id="addLink">Add a link</button>
+        </fieldset>
+
+        <div class="actions">
+          <button type="button" class="btn primary" id="saveBtn">Save in this browser</button>
+          <button type="button" class="btn ghost" id="loadBtn">Load saved page</button>
+        </div>
+      </form>
+
+      <div class="stage">
+        <div class="toolbar">
+          <div class="seg" role="group" aria-label="Preview size">
+            <button type="button" class="btn ghost" id="vMobile" aria-pressed="true">Mobile</button>
+            <button type="button" class="btn ghost" id="vDesktop" aria-pressed="false">Desktop</button>
+          </div>
+          <div class="seg"><button type="button" class="btn ghost" id="copyBtn">Copy link</button><button type="button" class="btn primary" id="pubBtn">Publish</button></div>
+        </div>
+        <a id="pubLink" class="hint" href="#" hidden></a>
+        <div class="frame mobile" id="frame">
+          <div class="profile" id="profile" data-theme="obsidian">
+            <div class="banner" id="pBanner" hidden></div>
+            <div class="inner">
+              <div class="avatar" id="pAvatar"></div>
+              <h3 id="pName"></h3>
+              <p class="handle" id="pUser"></p>
+              <p class="bio" id="pBio"></p>
+              <ul id="pLinks" class="plinks"></ul>
+              <p id="pEmpty" class="pempty" hidden>No links yet. Add one on the left and it appears here.</p>
+              <p class="made">Made with HAVEUR Link</p>
+            </div>
+          </div>
+        </div>
+        <p class="hint">Copy link makes a long link that holds your page inside it. Publish (after you log in) saves your page online at a short address like profile.html?u=yourusername. Published pages are public and also appear on the Explore page. Your email, if you fill it in, is visible there too.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="wrap about">
+    <h2>About HAVEUR</h2>
+    <p>HAVEUR is a small studio building simple, honest tools for people who work for themselves. HAVEUR Link is the first one.</p>
+    <p>This version runs entirely in your browser. There are no accounts, no tracking and no servers. Saved pages stay on your device, and clearing your browser data removes them.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <span class="brand">HAVEUR<span>Link</span></span>
+  <span class="muted">&copy; <span id="year"></span> HAVEUR. Built with plain HTML, CSS and JavaScript.</span>
+</footer>
+
+<p id="status" class="toast" role="status" aria-live="polite"></p>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="script.js"></script>
+<script src="nav.js"></script>
+</body>
+</html>
