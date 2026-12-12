@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore | HAVEUR Link</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="index.html" aria-label="HAVEUR Link, home">HAVEUR<span>Link</span></a>
+  <a class="btn ghost" href="index.html#builder">Build your page</a>
+</header>
+<main class="wrap" style="max-width:720px;border:0">
+  <h1>Explore</h1>
+  <p class="muted">Pages published with HAVEUR Link, newest first.</p>
+  <p id="st" class="hint" role="status">Loading...</p>
+  <div id="feed" class="feed"></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="explore.js"></script>
+</body>
+</html>
