@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in | HAVEUR Link</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="index.html" aria-label="HAVEUR Link, home">HAVEUR<span>Link</span></a>
+  <a class="btn ghost" href="index.html#builder">Back to builder</a>
+</header>
+<main class="authwrap">
+  <div class="authcard">
+    <h1 id="title">Welcome back</h1>
+    <p class="muted" id="sub">Log in to publish and edit your page.</p>
+    <div id="in">
+      <div class="seg tabs" role="tablist" aria-label="Log in or sign up">
+        <button type="button" class="btn ghost" id="tabIn" role="tab" aria-selected="true">Log in</button>
+        <button type="button" class="btn ghost" id="tabUp" role="tab" aria-selected="false">Sign up</button>
+      </div>
+      <form id="form" novalidate>
+        <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="email" inputmode="email"></div>
+        <div class="field"><label for="pw">Password (at least 6 characters)</label><input id="pw" type="password" autocomplete="current-password"></div>
+        <label class="check"><input type="checkbox" id="show"> Show password</label>
+        <button class="btn primary block" id="submit" type="submit">Log in</button>
+      </form>
+    </div>
+    <div id="out" hidden>
+      <p>You are logged in as <strong id="who"></strong>.</p>
+      <div class="actions">
+        <a class="btn primary" href="index.html#builder">Go to the builder</a>
+        <button class="btn ghost" id="logout" type="button">Log out</button>
+      </div>
+    </div>
+    <p id="msg" class="hint" role="status" aria-live="polite"></p>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>
